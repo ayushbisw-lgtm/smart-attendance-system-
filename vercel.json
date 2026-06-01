@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "artifacts/attendance-system/package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "dist" }
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(css|js|assets|models)/(.*)",
+      "destination": "/artifacts/attendance-system/dist/$1/$2"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/artifacts/attendance-system/dist/index.html"
+    }
+  ]
+}
